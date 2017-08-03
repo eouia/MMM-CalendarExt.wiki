@@ -66,11 +66,12 @@ system: {
 |---  |---  |---  |
 |viewGlobal     | {} |default common values of each views. You can describe common values here, and omit in each view section. |
 
-> example and default values: These values will be used automatically when you have not described.
+> example and default values: These values will be used automatically when you have not described in your config.
 
 ```JS
 viewGlobal: {
   position: 'bottom_bar',
+  positionOrder: -1,
   overflowRolling: 0,
   overflowHeight: 100,
   overflowDuration: 2,
@@ -85,6 +86,7 @@ viewGlobal: {
 |name |type| description|
 |---  |---  |---  |
 |position  |String| Where do you want to display calendar views? If you don't describe this in each view section, this value will be common position of views. |
+|positionOrder |Integer |`-1` for appending view into target region. <br> `0` for prepending view into target region. <br> over `0` for inserting view before `n`th module in target region 
 |overflowRolling| Integer | enable too many events rolling.<br>`1` for rolling, <br>`0` for not. <br> `overflowHeight` and `overflowDuration` will be ignored when this value is set with `0` |
 |overflowHeight |Integer  |When overflowed events are rolling, set the height of rolling area. <br> **Never append `px` or `%`.**|
 |overflowHeight |Float or Integer  |(seconds) <br>When overflowed events are rolling, set the speed of rolling items. |
@@ -100,7 +102,7 @@ viewGlobal: {
 |---  |---  |---  |
 |views     | {} |6 views of this calendar module. Each view should be configured before using. However, it was already preset with default `globalView` values.|
 
-> example and default values: These values will be used automatically when you have not described.
+> example and default values: These values will be used automatically when you have not described in your config.
 
 ```JS
 views: {
@@ -117,10 +119,10 @@ views: {
 
 |name |type| description|
 |---  |---  |---  |
-|month |{}	|Month calendar view. (I don't know exact name of this. sorry. I'm not English user.). <br> From 4 to 6 weeks in a view. The calendar looks is depend on current locale setting.|
+|month |{}	|Month calendar view. (I don't know the exact name of this view. sorry. I'm not English user.). <br> From 4 to 6 weeks in a view. The looks of calendar depends on current locale setting.|
 
 
-> example and default values: These values will be used automatically when you have not described.
+> example and default values: These values will be used automatically when you have not described in your config.
 
 ```JS
 views: {

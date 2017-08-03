@@ -35,9 +35,9 @@ config: {
 ```
 Let's look this example. 
 `"for adults"` calendar is shared with `'daddy'` and `'mom'`. `"Family affair"` calendar is shared with all profile.
-If `CURRENT_PROFILE` is `Jane`, `"Jane's piano lesson"` and `"Family affair"` events will be shown.
-If `CURRENT_PROFILE` is 'daddy`, `"for adults"` and `"Family affair"` events will be shown.
-If `CURRENT_PROFILE` is `John`, only `"Family affair"` events will be shown.
+- If `CURRENT_PROFILE` is `Jane`, `"Jane's piano lesson"` and `"Family affair"` events will be shown.
+- If `CURRENT_PROFILE` is 'daddy`, `"for adults"` and `"Family affair"` events will be shown.
+- If `CURRENT_PROFILE` is `John`, only `"Family affair"` events will be shown.
 
 # 3. use `profileConfig`
 I don't recommend this feature. As all know, writing valid configuration is very irritating. Using `profileConfig` may increase the possibility of misconfiguration. And it can cause unintended recursive or self-referenced configuration issue. (`profileConfig` in `profileConfig` in `profileConfig`...)

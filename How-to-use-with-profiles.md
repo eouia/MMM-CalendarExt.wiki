@@ -36,7 +36,7 @@ config: {
 Let's look this example. 
 `"for adults"` calendar is shared with `'daddy'` and `'mom'`. `"Family affair"` calendar is shared with all profile.
 - If `CURRENT_PROFILE` is `Jane`, `"Jane's piano lesson"` and `"Family affair"` events will be shown.
-- If `CURRENT_PROFILE` is 'daddy`, `"for adults"` and `"Family affair"` events will be shown.
+- If `CURRENT_PROFILE` is `daddy`, `"for adults"` and `"Family affair"` events will be shown.
 - If `CURRENT_PROFILE` is `John`, only `"Family affair"` events will be shown.
 
 # 3. use `profileConfig`

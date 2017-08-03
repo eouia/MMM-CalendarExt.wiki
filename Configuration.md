@@ -96,6 +96,7 @@ viewGlobal: {
 |ellipsis|Integer | **available value:** `0` or over `10`<br>You can shorten the title with this value. <br>`0` or below `10` doesn't affect. |
 
 
+
 ## views
 
 |namespace  | type  |description     |
@@ -149,7 +150,7 @@ views: {
 |titleFormat | String |	title of day cell of this calendar. |
 |overTitleFormat | String | Use this for last month or next month day cell. |
 |monthTitleFormat | String | name of Month. or, anything you want. |
-
+|(any fields of `viewGlobal` section)| | You can use any values of 'viewGlobal` section to set specific configuration. |
 
 
 
@@ -198,3 +199,4 @@ views: {
 |titleFormat |String | Title of `Slot`.|
 |overTitleFormat |String | You can use this format when date of events is;<br>- in `dialy` view : the slots belong to next month. <br> - in `weekly` view : the slots belong to next year. <br>- in `monthly` view : the slots belong to next year. |
 |subtitleFormat |String | You can add an additional subtitle into slot. |
+|(any fields of `viewGlobal` section)| | You can use any values of 'viewGlobal` section to set specific configuration. |

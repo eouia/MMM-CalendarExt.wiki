@@ -197,6 +197,6 @@ views: {
 |direction  |String | **available values**: `row`, `row-reverse`, `column`, `column-reverse` <br>You can control the `event slots` direction. <br>  `row` and `row-reverse` are good for horizontal region. `column` and `column-reverse` are good for vertical region. This value is meaningless in `upcoming`, `current` and `month` views.  |
 |counts |Integer  | How much `slots` to show events. <br>e.g) `counts : 3` for `monthly` will display 3 `monthly slot`s and each slot has events of that month. |
 |titleFormat |String | Title of `Slot`.|
-|overTitleFormat |String | You can use this format when date of events is;<br>- in `dialy` view : the slots belong to next month. <br> - in `weekly` view : the slots belong to next year. <br>- in `monthly` view : the slots belong to next year. |
+|overTitleFormat |String | You can use this format when date of events is out of current range scope;<br>- in `dialy` view : the slots belong to next month. <br> - in `weekly` view : the slots belong to next year. <br>- in `monthly` view : the slots belong to next year.<br> It means you can display different title for next month slot in `daily` view. |
 |subtitleFormat |String | You can add an additional subtitle into slot. |
 |(any fields of `viewGlobal` section)| | You can use any values of 'viewGlobal` section to set specific configuration. |

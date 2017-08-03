@@ -173,7 +173,7 @@ You can also remove your instant event with this notification. You should know e
 
 You can use in your module like this.
 ```javascript
-this.sendNotification('CALEXT_REMOVE_EVENT', 'abcd1234')
+this.sendNotification('CALEXT_REMOVE_EVENT', {uid:'abcd1234', sessionId:'DDEEFFGGHH'})
 ```
 If the event which has `abcd1234` as `uid` and you are the creator, this event will be removed.
 

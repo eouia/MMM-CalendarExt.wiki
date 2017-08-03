@@ -128,7 +128,6 @@ views: {
 views: {
 	...
 	month: {
-		direction: 'row',
 		showWeeks: 1,
 		weeksTitle: 'weeks',
 		weeksFormat: 'wo',

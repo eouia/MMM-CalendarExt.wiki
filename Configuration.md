@@ -234,3 +234,79 @@ views: {
 |limit |Integer | How many events will be shown. |
 |useRelative|Integer |`1` for using relative time. (See the `.fromNow()` of `moment.js`)<br> `0` for using normal time.|
 |(any fields of `viewGlobal` section)| | You can use any values of 'viewGlobal` section to set specific configuration. |
+
+## calendarDefault
+
+|namespace |type| description|
+|---  |---  |---  |
+|calendarDefault |{}	|Default configuration values for each calendar. Values of this section will be applied in each calendar until you define value for specific calendar.|
+
+> example and default values: These values will be used automatically when you have not described in your config.
+
+```JS
+calendarDefault: {
+  profiles: [],
+  views: [],
+  color: "#CCC",
+  inverseColor: "#FFF",
+  symbol: "calendar",
+  replace: [],
+  maxEntries:100,
+  maxDays:365,
+  interval: 1800000,
+},
+
+```
+|name |type| description|
+|---  |---  |---  |
+|profiles|Array of String |You can use this array for assignment to profiles. <br> `[]` for all profiles. <br>`[ ... ]` for specific profiles. <br>e.g)`['daddy', 'John']` for `daddy` and `John`.
+|views |Array of String |You can also assign calendar events to specific views. <br>`[]` for showing this calendar events in all views. <br>`['daily', 'upcoming']` for showing this calendar events only in `daily` and `upcoming` views.|
+|color |String |Color of events text and symbol(if supported).<br>`'corlorname'` or `'#XXX'` or `'#XXXXXX'` or `'rgb(n,n,n)'` or `'rgba(n,n,n,n)'` formats avaliable.<br>e.g)`'Aquamarine'`, `'#F00'`, `'#DC143C'`, `'rgb(255,255,127)'`, `'rgba(0,255,255,0.5)'`, ...
+|inverseColor|String |Fullday event will be displayed with reversed `color`. At that case, you can assign additional assistant color with this value.|
+|symbol |String | `'symbolname@symboltype'` will show the event symbol. <br>These `symboltype`s are supported.<br>- `'@fa'` or omitted(default) : font-awesome<br>- `'@md'`: Google Material Design <br>- `'@fi'` : flag-icon CSS <br>- `'@em'`: emoji CSS<br>e.g)`'trash-o'`,`'calendar@fa'`, `'beenhere@md'`, `'au@fi'`, `'--1@em'`, ...
+|replace |Array of { from:'', to:'' } | You can replace text of event title.<br>e.g)`[{from:'s Birthday', to:''}]` will remove 's Birthday' text from facebook birtday calendar event.|
+|maxEntries| Integer | How many events will be fetched from this calendar, |
+|maxDays |Integer |... until this. |
+|interval |Integer | (milliseconds) <br> Interval for fetching schedule.|
+
+
+## calendars
+
+|namespace |type| description|
+|---  |---  |---  |
+|calendars |[]	|You can describe your calendar configuration here.|
+
+> example. Undescribed values could be defined in `calendarDefault`.
+
+```JS
+calendars: [
+  {
+    name: "Schooldays of John",
+    url: "https://school.com/schedule.ics",
+    auth: {
+      user:'john',
+      pass:'abcd1234',
+      method:'bearer'
+    }
+  },
+  {
+    name: "US Holiday",
+    url: "webcal://www.calendarlabs.com/templates/ical/US-Holidays.ics",
+    color: '#F00',
+    profile: ['daddy'],
+    view: ['month', 'upcoming'],
+    inverseColor: '#000',
+    symbol: 'flag@md',
+    maxEntries: 50,
+    maxDays:365,
+    interval: 24*60*60*1000,
+  }
+],
+```
+
+|name |type| description|
+|---  |---  |---  |
+|url |String | **Required**<br> `webcal://`, `http://`, `https://` all of these are supported.<br>**Warning**: This module never check validation of this URL. You should put the valid URL of calendar.|
+|name  |String | **Not Required, but Recommeded** <br>Name of calendar. <br>It could be used in `instant events` or `broadcasting events`. It may not be unique value.|
+|auth| {} | for authentification of calendar.<br> `user`, `pass`, `method` fields supported.|
+|(any fields of `calendarDefault` section)| | You can use any values of 'calendarDefault` section to set specific configuration. |

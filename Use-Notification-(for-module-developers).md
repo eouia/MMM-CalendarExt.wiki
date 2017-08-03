@@ -177,7 +177,7 @@ this.sendNotification('CALEXT_REMOVE_EVENT', 'abcd1234')
 ```
 If the event which has `abcd1234` as `uid` and you are the creator, this event will be removed.
 
-### Response for `CALEXT_REMOVE_EVENT`
+#### Response for `CALEXT_REMOVE_EVENT`
 
 |notification    |payload structure |value description    |
 |--- |--- |--- |

@@ -12,13 +12,13 @@
 
 
 ## How to use
-### `sessionId`
-MM's notification system is not for conversation between 2 modules. Thus when you receive several messages from modules, You cannot distinguish which response notification is for your previous request. So, if you send notification with this unique `sessionId` value, `MMM-CalendarExt` will respond with this `sessionId` and `name of sender(your module)`. You can find your right answer with these two values.
+### `'sessionId'`
+MM's notification system is not for conversation between 2 modules. Thus when you receive several messages from modules, You cannot distinguish which response notification is for your previous request. So, if you send a notification with this unique `sessionId` value, `MMM-CalendarExt` will respond with this `sessionId` and `name of the sender(your module)`. You can find your right answer with these two values.
 
 ### `CURRENT_PROFILE`
 `MMM-ProfileSwitcher` module could emit this notification. But any other module who can broadcast this notification can use. `MMM-CalendarExt` will change the profile and load new configuration(`useProfileConfig:1`), then redraw views.
 
-### `TELL_SCHEDULE`
+### `CALEXT_TELL_SCHEDULE`
 `MMM-CalendarExt` can tell you about events. You can specify events by the filter.
 What can you do with this feature? Maybe your Chatbot or voice assistant module can tell schedules.
 

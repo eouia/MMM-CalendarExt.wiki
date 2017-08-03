@@ -200,3 +200,37 @@ views: {
 |overTitleFormat |String | You can use this format when date of events is out of current range scope;<br>- in `dialy` view : the slots belong to next month. <br> - in `weekly` view : the slots belong to next year. <br>- in `monthly` view : the slots belong to next year.<br> It means you can display different title for next month slot in `daily` view. |
 |subtitleFormat |String | You can add an additional subtitle into slot. |
 |(any fields of `viewGlobal` section)| | You can use any values of 'viewGlobal` section to set specific configuration. |
+
+### views.current, views.upcoming
+
+|namespace |type| description|
+|---  |---  |---  |
+|current |{}	|show events which be going currently.|
+|upcoming |{}	|show upcoming events from now. <br> Events already started are not included in this view.|
+
+> example and default values: These values will be used automatically when you have not described in your config.
+
+```JS
+views: {
+	...
+  current: {
+    title: 'Current',
+    limit: 10,
+    useRelative: 1
+  },
+  upcoming: {
+    title: 'Upcoming',
+    limit: 10,
+    useRelative: 1
+  },
+  
+	...
+},
+
+```
+|name |type| description|
+|---  |---  |---  |
+|title  |String | Title for this slot. It is not the formatter but just fixed text.|
+|limit |Integer | How many events will be shown. |
+|useRelative|Integer |`1` for using relative time. (See the `.fromNow()` of `moment.js`)<br> `0` for using normal time.|
+|(any fields of `viewGlobal` section)| | You can use any values of 'viewGlobal` section to set specific configuration. |

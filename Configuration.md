@@ -310,3 +310,26 @@ calendars: [
 |name  |String | **Not Required, but Recommeded** <br>Name of calendar. <br>It could be used in `instant events` or `broadcasting events`. It may not be unique value.|
 |auth| {} | for authentification of calendar.<br> `user`, `pass`, `method` fields supported.|
 |(any fields of `calendarDefault` section)| | You can use any values of 'calendarDefault` section to set specific configuration. |
+
+
+## profileConfig
+
+|namespace |type| description|
+|---  |---  |---  |
+|profileConfig |{}	|You can use this config for specific profile with `system.useProfileConfig:1`|
+
+> **Warning**: Use of `profileConfig` may cause uninteded recursive or referential configuration issues. use it carefully.
+
+```JS
+profileConfig: {
+  "John": {
+    ... // all configurations above could be here.
+  },
+  "daddy": {
+    ...
+  },
+  ...
+},
+```
+If `useProfieConfig` is set to `1` and here `profileConfig` is defined, you can change configuration by `CURRENT_PROFILE` notification.
+It will initialize all current configuration with this value.

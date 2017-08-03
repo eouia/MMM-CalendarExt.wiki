@@ -44,4 +44,5 @@ This module is not yet tested enough.
 - Runtime adding and removing calendar is not supported yet. Is it really needed? You can use profile changing alternatively.
 
 Thank you.
+
 @eouia

@@ -175,7 +175,7 @@ You can use in your module like this.
 ```javascript
 this.sendNotification('CALEXT_REMOVE_EVENT', {uid:'abcd1234', sessionId:'DDEEFFGGHH'})
 ```
-If the event which has `abcd1234` as `uid` and you are the creator, this event will be removed.
+If the event which has `abcd1234` as `uid` and your module had created this event, this event will be removed.
 
 #### Response for `CALEXT_REMOVE_EVENT`
 

@@ -86,7 +86,7 @@ viewGlobal: {
 |name |type| description|
 |---  |---  |---  |
 |position  |String| Where do you want to display calendar views? If you don't describe this in each view section, this value will be common position of views. |
-|positionOrder |Integer |`-1` for appending view into target region. <br> `0` for prepending view into target region. <br> over `0` for inserting view before `n`th module in target region 
+|positionOrder |Integer |`-1` for appending view into target region. this view will be displayed last in that region.(recommended) <br> `0` for prepending view into target region. this view will be displayed first in that region.<br> over `0` for inserting view after `n`th module in target region. However, it may cause problem because you cannot know how many modules in that region.| 
 |overflowRolling| Integer | enable too many events rolling.<br>`1` for rolling, <br>`0` for not. <br> `overflowHeight` and `overflowDuration` will be ignored when this value is set with `0` |
 |overflowHeight |Integer  |When overflowed events are rolling, set the height of rolling area. <br> **Never append `px` or `%`.**|
 |overflowHeight |Float or Integer  |(seconds) <br>When overflowed events are rolling, set the speed of rolling items. |

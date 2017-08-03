@@ -153,4 +153,48 @@ views: {
 
 
 
-|direction  |String | (affected:`daily`, `weekly`, `monthly`) <br> **available values**: `row`, `row-reverse`, `column`, `column-reverse` <br>You can control the `event slots` direction. <br>  `row` and `row-reverse` are good for horizontal region. `column` and `column-reverse` are good for vertical region. This value is meaningless in `upcoming`, `current` and `month` views  |
+### views.daily, views.weekly, view.monthly
+
+|namespace |type| description|
+|---  |---  |---  |
+|daily |{}	|show events per day.|
+|weekly |{}	|show events per weeks. <br>Weeks could be different by locale.|
+|monthly |{}	|show events per month.|
+
+> example and default values: These values will be used automatically when you have not described in your config.
+
+```JS
+views: {
+	...
+  daily: {
+    direction: 'row',
+    counts: 5,
+    titleFormat: "D",
+    overTitleFormat: "MMM D",
+    subtitleFormat: "ddd",
+  },
+  weekly: {
+    direction: 'row',
+    counts: 4,
+    titleFormat: "wo",
+    overTitleFormat: "gggg wo",
+    subtitleFormat: "MMM Do",
+  },
+  monthly: {
+    direction: 'row',
+    counts: 3,
+    titleFormat: "MMMM",
+    overTitleFormat: "YYYY MMM",
+    subtitleFormat: "YYYY",
+  },
+	...
+},
+
+```
+|name |type| description|
+|---  |---  |---  |
+|direction  |String | **available values**: `row`, `row-reverse`, `column`, `column-reverse` <br>You can control the `event slots` direction. <br>  `row` and `row-reverse` are good for horizontal region. `column` and `column-reverse` are good for vertical region. This value is meaningless in `upcoming`, `current` and `month` views.  |
+|counts |Integer  | How much `slots` to show events. <br>e.g) `counts : 3` for `monthly` will display 3 `monthly slot`s and each slot has events of that month. |
+|titleFormat |String | Title of `Slot`.|
+|overTitleFormat |String | You can use this format when date of events is;<br>- in `dialy` view : the slots belong to next month. <br> - in `weekly` view : the slots belong to next year. <br>- in `monthly` view : the slots belong to next year. |
+|subtitleFormat |String | You can add an additional subtitle into slot. |

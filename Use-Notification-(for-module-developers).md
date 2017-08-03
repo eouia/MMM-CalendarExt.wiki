@@ -5,7 +5,7 @@
 |notification    |payload structure |description    |
 |--- |--- |--- |
 |`CURRENT_PROFILE` |String| Request for change profile configuration and/or redraw view by profile class name.|
-|`CALEXT_TELL_SCHEDULE`|{filter:{}, sessionId:'`sessionId`'} |Request for telling schedule by profile.|
+|`CALEXT_TELL_SCHEDULE`|{filter:{}, sessionId:'`sessionId`'} |Request for telling schedules by filter.|
 |`CALEXT_MODIFY_CONFIG` | {config:{}, sessionId:'`sessionId'`|Request for modifying current configs. <br> This modifying will be ignored when new configuration is set. And this request cannot add or remove or reset Calendars.|
 |`CALEXT_ADD_EVENT`|{event:{}, sessionId:'`sessionId`'}|Request for adding instant event.|
 |`CALEXT_REMOVE_EVENT`|{uid:'`event uid`', sessionId:'`sessionId`'}|Request for removing instant event which you've already added.<br>You should know exact event uid to remove.|

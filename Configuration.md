@@ -10,22 +10,21 @@
 	classes: 'default everyone',
 	config: { // Read below
 	  system:{ ... },
-	  viewGlobal: { ... },
-	  calendarDefault: { ... },
+	  defaultView: { ... },
 	  views: {
 	    daily: { ... },
 	    upcoming: { ... },
 	    ...
 	  },
+          defaultCalendar: { ... },
 	  calendars: [
-	    {
-	      url: "...",
-	      ...
-	    },
+	    { ... },
+            { ... },
 	    ...
 	  ],
 	  profileConfig: {
 	    "Tom" : { ... },
+            ...
 	  }
 	},
 }

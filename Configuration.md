@@ -68,7 +68,7 @@ system: {
 > example and default values: These values will be used automatically when you have not described in your config.
 
 ```JS
-viewGlobal: {
+defaultView: {
   position: 'bottom_bar',
   positionOrder: -1,
   overflowRolling: 0,

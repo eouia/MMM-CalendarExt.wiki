@@ -41,7 +41,7 @@
 ```JS
 system: {
   show: ['daily'],
-  locale: '', //default value would be your system default locale by moment.js
+  locale: '', //when omitted, default value would be your system default locale by moment.js
   showEmptyView: 1,
   fullDayEventLocalize: 1,
   redrawInterval: 30*60*1000, //minimum 60000

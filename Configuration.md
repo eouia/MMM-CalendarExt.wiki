@@ -51,19 +51,19 @@ system: {
 ```
 |name |type| description|
 |---  |---  |---  |
-|show| Array of String  | Which view to show. <br> `daily`, `weekly`, `monthly`, `month`, `upcoming`, `current` are available. You can use all or some of these values.<br>The order of view in array is important because it decide the order of stack when views are shown in same region. <br> e.g)`['daily', 'upcoming']`|
-|locale |String | Language and locale setting for Calendar. This is related with your `moment.js`. I don't know entire codes which are exactly supported. But major locale codes might be supported. <br>e.g)`en`, `en-gb`, `de`, `fr-ca`... |
+|show| Array of String  | Which view to show. <br> `daily`, `weekly`, `monthly`, `month`, `upcoming`, `current` are available. You can use all or some of these values.<br>The order of view in array is important because it decide the order of stack when views are shown in same region with `positionOrder`. <br> e.g)`['daily', 'upcoming']`|
+|locale |String | Language and locale setting for Calendar. This is related with your `moment.js`. I don't know entire locale codes which are exactly supported. But major locale codes might be supported. <br>e.g)`en`, `en-gb`, `de`, `fr-ca`... |
 |showEmptyView |Integer |`1` for showing view frames when there is no event to show. <br> `0` for hiding with no event. |
 |fullDayEventLocalize | Integer | This is related with different timezones. If you live in Germany and want to show US Holiday, the fullDay event could be shown with non-sensed time because it is based US timezone. <br> `1` for fix to your timezone locale. <br> `0` for using original time. |
 |redrawInterval |Integer  | (milliseconds) minimum values: `60000` <br> Calendar is not a countdown timer or alternative clock. However, You can refresh calendar view with this interval. |
 |startProfile| String | if you want module to start with specific profile settings, use this.<br>You can use profile related features without useProfileConfig. <br/>e.g) `'daddy'` or `'Party mode'` |
-|useProfileConfig| Integer |`1` for using custom configs per each profile. (I don't recommend, see next section.) <br> `0` for using global configs. |
+|useProfileConfig| Integer |`1` for using custom configs per each profile. (I don't recommend, look another page.) <br> `0` for using global configs. |
 
-## viewGlobal
+## defaultView
 
 |namespace  | type  |description     |
 |---  |---  |---  |
-|viewGlobal     | {} |default common values of each views. You can describe common values here, and omit in each view section. |
+|defaultView     | {} |default common values of each views. You can describe common values here, and omit in each view section. |
 
 > example and default values: These values will be used automatically when you have not described in your config.
 
@@ -78,6 +78,8 @@ viewGlobal: {
   dateFormat: "MMM Do",
   fullDayEventDateFormat: "MMM Do",
   ellipsis: 0,
+  limit:0,
+  oneLineEvent:0
 },
 
 ```

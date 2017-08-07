@@ -86,15 +86,17 @@ defaultView: {
 
 |name |type| description|
 |---  |---  |---  |
-|position  |String| Where do you want to display calendar views? If you don't describe this in each view section, this value will be common position of views. |
-|positionOrder |Integer |`-1` for appending view into target region. this view will be displayed last in that region.(recommended) <br> `0` for prepending view into target region. this view will be displayed first in that region.<br> over `0` for inserting view after `n`th module in target region. However, it may cause problem because you cannot know how many modules in that region at runtime.| 
-|overflowRolling| Integer | enable too many events rolling.<br>`1` for rolling, <br>`0` for not. <br> `overflowHeight` and `overflowDuration` will be ignored when this value is set with `0` |
-|overflowHeight |Integer  |When overflowed events are rolling, set the height of rolling area. <br> **Never append `px` or `%`.**|
-|overflowHeight |Float or Integer  |(seconds) <br>When overflowed events are rolling, set the speed of rolling items. |
-|timeFormat |String |formatter of event time display. See the `moment.js` formatter.|
-|dateFormat |String |formatter of event date display. See the `moment.js` formatter.|
-|fullDayEventDateFormat |String |formatter of fullDay event date. See the ...|
-|ellipsis|Integer | **available value:** `0` or over `10`<br>You can shorten the title with this value. <br>`0` or below `10` doesn't affect. |
+|position  |String| Where do you want to display calendar views? If you don't describe this in each view section, this value will be the default position of views until you redefine in each `view` section. |
+|positionOrder |`-1`, `0` or `Any Integer` |`-1` for appending view into the target region. this view will be displayed last in that region.(recommended) <br> `0` for prepending view into target region. this view will be displayed first in that region.<br> `n` over `0` for inserting view after `n`th module in the target region. However, it may cause problem because you cannot know how many modules in that region at runtime.| 
+|overflowRolling| `0` or `1` | enable events rolling.<br>`1` for rolling, <br>`0` for not. <br>  |
+|overflowHeight |Integer  |When overflowed events are rolling, set the height of rolling area. <br> **Never append `px` or `%`.** <br> When `overflowRolling` is set with `0`, this value makes `overflow:hidden` without rolling.|
+|overflowHeight |Float or Integer (seconds) |When overflowed events are rolling, set the speed of rolling items. |
+|timeFormat |String |formatter of event time display. See the `moment.js` `.format()` for this and all other format patterns. <br>[https://momentjs.com/docs/#/displaying/format/](https://momentjs.com/docs/#/displaying/format/)|
+|dateFormat |String |formatter of event date display.|
+|fullDayEventDateFormat |String |formatter of fullday event date. See the ...|
+|ellipsis|`0` or `Any number` | **available value:** `0` or over `10`<br>You can shorten the title with this value. <br>`0` or below `10` doesn't affect. |
+|limit | `0` or `Any number` | `0` for showing all the events of that period slot. <br> `Any number` for limit the number of events shown.|
+|oneLineEvent | `1` or `0` | If you set this value to `1`, Your event will be shown with 1-lined title and time and location so you can save the space of view. <br> `0` for normal view. |
 
 
 

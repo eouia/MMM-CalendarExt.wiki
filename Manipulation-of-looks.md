@@ -65,7 +65,9 @@ calendar: [
   },
 ]
 ```
-For Home and Away games, `classPattern` is used. `pattern` could be `String` or `RegExp` or `RegExp-String`. So, All of these are available. eg) `/abc/gi`, `"/abc/gi"`, `"abc"` 
+For Home and Away games, `classPattern` is used. `pattern` could be `String` or `RegExp` or `RegExp-String`. So, All of these are available. eg) `/abc/gi`, `"/abc/gi"`, `"abc"`
+
+You should write an array of pairs(array) of `SearchingPattern` and `style class name` for using this feature. See the example code above.  
 
 ## .ellipsis 
 ```javascript
@@ -78,7 +80,7 @@ calendar: [
   },
 ]
 ```
-The title of events are too long, so I set `ellipsis`, but not pretty. `ellipsis` is truncating title by absolute length 
+The title of events is too long, so I set `ellipsis`, but not pretty. `ellipsis` is used for truncating title by absolute length.
 
 ## .oneLineEvent
 ```javascript
@@ -91,7 +93,7 @@ calendar: [
   },
 ]
 ```
-It's better, but it lost some meanings.
+It's better, but it has lost some meanings.
 
 ## .replaceTitle
 ```javascript

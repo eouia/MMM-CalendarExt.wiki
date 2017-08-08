@@ -38,7 +38,25 @@ Let's look this example.
 - If `CURRENT_PROFILE` is `Jane`, `"Jane's piano lesson"` and `"Family affair"` events will be shown.
 - If `CURRENT_PROFILE` is `daddy`, `"for adults"` and `"Family affair"` events will be shown.
 - If `CURRENT_PROFILE` is `John`, only `"Family affair"` events will be shown.
->> With `system.showEmptyView:0`, You can hide unnecessary views of the profile.  
+
+With `system.showEmptyView:0`, You can hide unnecessary views of the profile.  
+```javascript
+config: {
+  system: {
+    showEmptyView:0
+  }
+  calendars: [
+    {
+      name: "only for my family",
+      profiles: ['daddy','mom','Jane','John'],
+      ...
+    }
+  ],
+...
+},
+```
+In this case, if `CURRENT_PROFILE` is `GUEST`, he cannot see any event even empty view frame. Because all calendars are not dedicated to him, and `system.showEmptyView` is set by `0`.
+
 
 # 3. use `profileConfig`
 I don't recommend this feature. As all know, writing valid configuration is very irritating. Using `profileConfig` may increase the possibility of misconfiguration. And it can cause unintended recursive or self-referenced configuration issue. (`profileConfig` in `profileConfig` in `profileConfig`...)

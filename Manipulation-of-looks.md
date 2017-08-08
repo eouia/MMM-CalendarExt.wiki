@@ -1,6 +1,6 @@
 You can manipulate many points of looks.
 
-## showEmptyView
+## system.showEmptyView
 [[ScreenCapture]]
 > `system.showEmptyView:0` makes `current` view hiding.
 
@@ -21,3 +21,78 @@ You can manipulate many points of looks.
 [[SC]]
 > `view.limit` is not set. overflowed events are rolling (`view.limit:0`, `view.overflowRolling:1`, `view.overflowHeight:400`)
 
+#Looks for event
+
+## default view without decoration
+```javascript
+calendar: [
+  {
+    name: 'mlb mariners',
+    url: "http://mlb.am/tix/mariners_schedule_full",
+  },
+]
+```
+
+## set Style and symbol
+```javascript
+calendar: [
+  {
+    name: 'mlb mariners',
+    styleName:"style15",
+    symbol:"baseball@em",
+    url: "http://mlb.am/tix/mariners_schedule_full",
+  },
+]
+```
+
+## .classPattern 
+```javascript
+calendar: [
+  {
+    name: 'mlb mariners',
+    classPattern: [["/Mariners$/g", "style18"], ["/^Seattle/g", "style17"]],
+    symbol:"baseball@em",
+    url: "http://mlb.am/tix/mariners_schedule_full",
+  },
+]
+```
+For Home and Away games, `classPattern` are used. 
+
+## .ellipsis 
+```javascript
+calendar: [
+  {
+    name: 'mlb mariners',
+    ellipsis: 18,
+    symbol:"baseball@em",
+    url: "http://mlb.am/tix/mariners_schedule_full",
+  },
+]
+```
+The title of events are too long, so I set `ellipsis`, but not pretty. `ellipsis` is truncating title by absolute length 
+
+## .oneLineEvent
+```javascript
+calendar: [
+  {
+    name: 'mlb mariners',
+    oneLineEvent: 1,
+    symbol:"baseball@em",
+    url: "http://mlb.am/tix/mariners_schedule_full",
+  },
+]
+```
+It's better, but meaningless yet.
+
+## .replaceTitle
+```javascript
+calendar: [
+  {
+    name: 'mlb mariners',
+    replaceTitle:[[" vs", " VS"], ["/([A-Z])([a-z]+ ?)/g", "$1"], ["VS.", " vs."]],
+    symbol:"baseball@em",
+    url: "http://mlb.am/tix/mariners_schedule_full",
+  },
+]
+```
+Okay, it's perfect now.

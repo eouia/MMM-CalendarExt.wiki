@@ -2,4 +2,4 @@
 - [[Configuration]]
 - [[Manipulation of looks]]
 - [[How to use with profiles]]
-- [[Use Notification(for module developer)]]
+- [[Use Notification (for module developers)]]

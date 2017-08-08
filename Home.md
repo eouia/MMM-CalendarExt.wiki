@@ -14,17 +14,17 @@ Alternative calendar module for MagicMirror
 - Almost everything customizable with configuration and CSS.
 
 
-## Configuration
+## [[Configuration]]
 See the page about [Configuration](https://github.com/eouia/MMM-CalendarExt/wiki/Configuration).
 
-## How to use with profiles.
+## [[How to use with profiles]]
 See the page about [How to use with profile](https://github.com/eouia/MMM-CalendarExt/wiki/How-to-use-with-profiles).
 
-## Use Notification (for module developer)
+## [[Use Notification (for module developers)]]
 See the page about [Use Notification](https://github.com/eouia/MMM-CalendarExt/wiki/Use-Notification-(for-module-developers))
 
 ## [[Performance Issues]]
-See the wiki.
+See the [[Performance Issues]] page. 
 
 ## Possible bugs
 This module is not yet tested enough.

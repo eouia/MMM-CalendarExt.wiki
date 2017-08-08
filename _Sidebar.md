@@ -3,3 +3,4 @@
 - [[Manipulation of looks]]
 - [[How to use with profiles]]
 - [[Use Notification (for module developers)]]
+- [[Performance Issues]]

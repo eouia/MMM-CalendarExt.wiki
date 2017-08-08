@@ -21,9 +21,9 @@ You can manipulate many points of looks.
 [[SC]]
 > `view.limit` is not set. overflowed events are rolling (`view.limit:0`, `view.overflowRolling:1`, `view.overflowHeight:400`)
 
-#Looks for event
+# Looks for event
 
-## default view without decoration
+## default calendar looks without decoration
 ```javascript
 calendar: [
   {
@@ -45,6 +45,7 @@ calendar: [
 ]
 ```
 20 of predefined styles(`style1` ~ `style20`) are supported. Of course you can create your own styles in `.css` files.
+
 4 types of symbols are supported.
 - `@fa` - font-awsome (http://fontawesome.io/icons/)  e.g)`flag` or `flag@fa`
 - `@md` - Material design icons (https://materialdesignicons.com/) e.g) `cake@md`
@@ -64,7 +65,7 @@ calendar: [
   },
 ]
 ```
-For Home and Away games, `classPattern` are used. 
+For Home and Away games, `classPattern` is used. `pattern` could be `Text` or `RegExp`. So, All of these are available. eg) `/abc/gi`, `"/abc/gi"`, `"abc"` 
 
 ## .ellipsis 
 ```javascript

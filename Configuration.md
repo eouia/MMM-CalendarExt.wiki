@@ -79,7 +79,9 @@ defaultView: {
   fullDayEventDateFormat: "MMM Do",
   ellipsis: 0,
   limit:0,
-  oneLineEvent:0
+  oneLineEvent:0,
+  replaceTitle:[],
+  classPattern:[]
 },
 
 ```
@@ -94,9 +96,11 @@ defaultView: {
 |timeFormat |String |formatter of event time display. See the `moment.js` `.format()` for this and all other format patterns. <br>[https://momentjs.com/docs/#/displaying/format/](https://momentjs.com/docs/#/displaying/format/)|
 |dateFormat |String |formatter of event date display.|
 |fullDayEventDateFormat |String |formatter of fullday event date. See the ...|
-|ellipsis|`0` or `Any number` | **available value:** `0` or over `10`<br>You can shorten the title with this value. <br>`0` or below `10` doesn't affect. |
-|limit | `0` or `Any number` | `0` for showing all the events of that period slot. <br> `Any number` for limit the number of events shown.|
+|ellipsis|`0` or `Any number` | You can shorten the title with this value. <br>`0` for not truncating |
+|limit | `0` or `Any number` | `0` for showing all the unlimited events of that period slot. <br> `Any number` for limit the number of events shown.|
 |oneLineEvent | `1` or `0` | If you set this value to `1`, Your event will be shown with 1-lined title and time and location so you can save the space of view. <br> `0` for normal view. |
+|replaceTitle | Array of replacing patterns | You can change the title of an event by this. A normal text string or `RegExp` is available. See this. |
+|classPattern | Array of class patterns | You can also assign specific `className` to event by this value. See this. |
 
 
 
@@ -104,7 +108,7 @@ defaultView: {
 
 |namespace  | type  |description     |
 |---  |---  |---  |
-|views     | {} |6 views of this calendar module. Each view should be configured before using. However, it was already preset with default `globalView` values.|
+|views     | {} |6 views of this calendar module. Each view should be configured before using. However, it was already preset with default `defaultView` values.|
 
 > example and default values: These values will be used automatically when you have not described in your config.
 
@@ -153,7 +157,7 @@ views: {
 |titleFormat | String |	title of day cell of this calendar. |
 |overTitleFormat | String | Use this for last month or next month day cell. |
 |monthTitleFormat | String | name of Month. or, anything you want. |
-|(any fields of `viewGlobal` section)| | You can use any values of 'viewGlobal` section to set specific configuration. |
+|(any fields of `defaultView` section)| | You can use any value of 'defaultView` section to set specific configuration. This value will be used instead of 'defaultView' value on this `view`.|
 
 
 
@@ -202,7 +206,7 @@ views: {
 |titleFormat |String | Title of `Slot`.|
 |overTitleFormat |String | You can use this format when date of events is out of current range scope;<br>- in `dialy` view : the slots belong to next month. <br> - in `weekly` view : the slots belong to next year. <br>- in `monthly` view : the slots belong to next year.<br> It means you can display different title for next month slot in `daily` view. |
 |subtitleFormat |String | You can add an additional subtitle into slot. |
-|(any fields of `viewGlobal` section)| | You can use any values of 'viewGlobal` section to set specific configuration. |
+|(any fields of `defaultView` section)| | You can use any value of 'defaultView` section to set specific configuration. This value will be used instead of 'defaultView' value on this `view`.|
 
 ### views.current, views.upcoming
 
@@ -218,12 +222,10 @@ views: {
 	...
   current: {
     title: 'Current',
-    limit: 10,
     useRelative: 1
   },
   upcoming: {
     title: 'Upcoming',
-    limit: 10,
     useRelative: 1
   },
   
@@ -234,15 +236,14 @@ views: {
 |name |type| description|
 |---  |---  |---  |
 |title  |String | Title for this slot. It is not the formatter but just fixed text.|
-|limit |Integer | How many events will be shown. |
 |useRelative|Integer |`1` for using relative time. (See the `.fromNow()` of `moment.js`)<br> `0` for using normal time.|
-|(any fields of `viewGlobal` section)| | You can use any values of 'viewGlobal` section to set specific configuration. |
+|(any fields of `defaultView` section)| | You can use any value of 'defaultView` section to set specific configuration. This value will be used instead of 'defaultView' value on this `view`.|
 
-## calendarDefault
+## defaultCalendar
 
 |namespace |type| description|
 |---  |---  |---  |
-|calendarDefault |{}	|Default configuration values for each calendar. Values of this section will be applied in each calendar until you define value for specific calendar.|
+|defaultCalendar |{}	|Default configuration values for each calendar. Values of this section will be applied in each calendar until you define value in specific `calendar` section.|
 
 > example and default values: These values will be used automatically when you have not described in your config.
 
@@ -250,10 +251,10 @@ views: {
 calendarDefault: {
   profiles: [],
   views: [],
-  color: "#CCC",
-  inverseColor: "#FFF",
-  symbol: "calendar",
-  replace: [],
+  symbol: "",
+  styleName: "",
+  replaceTitle:[],
+  classPattern: [],
   maxEntries:100,
   maxDays:365,
   interval: 1800000,
@@ -264,10 +265,11 @@ calendarDefault: {
 |---  |---  |---  |
 |profiles|Array of String |You can use this array for assignment to profiles. <br> `[]` for all profiles. <br>`[ ... ]` for specific profiles. <br>e.g)`['daddy', 'John']` for `daddy` and `John`.
 |views |Array of String |You can also assign calendar events to specific views. <br>`[]` for showing this calendar events in all views. <br>`['daily', 'upcoming']` for showing this calendar events only in `daily` and `upcoming` views.|
-|color |String |Color of events text and symbol(if supported).<br>`'corlorname'` or `'#XXX'` or `'#XXXXXX'` or `'rgb(n,n,n)'` or `'rgba(n,n,n,n)'` formats avaliable.<br>e.g)`'Aquamarine'`, `'#F00'`, `'#DC143C'`, `'rgb(255,255,127)'`, `'rgba(0,255,255,0.5)'`, ...
-|inverseColor|String |Fullday event will be displayed with reversed `color`. At that case, you can assign additional assistant color with this value.|
-|symbol |String | `'symbolname@symboltype'` will show the event symbol. <br>These `symboltype`s are supported.<br>- `'@fa'` or omitted(default) : font-awesome<br>- `'@md'`: Google Material Design <br>- `'@fi'` : flag-icon CSS <br>- `'@em'`: emoji CSS<br>e.g)`'trash-o'`,`'calendar@fa'`, `'beenhere@md'`, `'au@fi'`, `'--1@em'`, ...
+|symbol |String | `'symbolname@symboltype'` will show the event symbol. <br>These `symboltype`s are supported.<br>- `'@fa'` or omitted(default) : font-awesome<br>- `'@md'`: Google Material Design <br>- `'@fi'` : flag-icon CSS <br>- `'@em'`: emoji CSS<br>e.g)`'trash-o'`,`'calendar@fa'`, `'pin@md'`, `'au@fi'`, `'--1@em'`, ...
 |replace |Array of { from:'', to:'' } | You can replace text of event title.<br>e.g)`[{from:'s Birthday', to:''}]` will remove 's Birthday' text from facebook birtday calendar event.|
+|styleName |String | If you set this, this event will have class name selector with this value. You can customize the looks of events with this selector in `CSS`. There are 20 pre-defined styles in `preset.css`.(`style1` - `style20`) |
+|replaceTitle | Array of replacing patterns | You can also change the title of events here. `view.replaceTitle` will be applied to all events of that `view`, but this `calendar.replaceTitle` will be applied to only specific `calendar` |
+|classPattern | Array of class patterns | Same here. |
 |maxEntries| Integer | How many events will be fetched from this calendar, |
 |maxDays |Integer |... until this. |
 |interval |Integer | (milliseconds) <br> Interval for fetching schedule.|
@@ -277,9 +279,9 @@ calendarDefault: {
 
 |namespace |type| description|
 |---  |---  |---  |
-|calendars |[]	|You can describe your calendar configuration here.|
+|calendars |[]	|You can describe your configuration for calendars here.|
 
-> example. Undescribed values could be defined in `calendarDefault`.
+> example. Undescribed values could be defined in `defaultCalendar`.
 
 ```JS
 calendars: [
@@ -295,11 +297,10 @@ calendars: [
   {
     name: "US Holiday",
     url: "webcal://www.calendarlabs.com/templates/ical/US-Holidays.ics",
-    color: '#F00',
     profile: ['daddy'],
     view: ['month', 'upcoming'],
-    inverseColor: '#000',
-    symbol: 'flag@md',
+    styleName: "style1",
+    symbol: 'us@fi',
     maxEntries: 50,
     maxDays:365,
     interval: 24*60*60*1000,

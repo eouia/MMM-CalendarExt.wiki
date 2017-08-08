@@ -23,13 +23,8 @@ See the page about [How to use with profile](https://github.com/eouia/MMM-Calend
 ## Use Notification (for module developer)
 See the page about [Use Notification](https://github.com/eouia/MMM-CalendarExt/wiki/Use-Notification-(for-module-developers))
 
-## Performance Issues
-If your MagicMirror run on PC class, there is not any problem for performance.
-
-But on Raspberry Pi, `overflowRolling:1` with so many calendars and events makes your system severely slow or freezing. Especially in `month` view, you should try carefully. 
-I recommend you don't use `overflowRolling:1` in `month` view on Raspberry Pi. In other views, use it carefully. If there are too many events in a view, to control number of your events or calendars would be better. You can also hide overflowed events with `overflowHeight` or modify `custom.css`.
-
-And, when calendars are registered and parsed, I force the parser to have some small interval for performance issue before reading next `.ics`. It will cause some tiny time gap displaying parsed events.
+## [[Performance Issues]]
+See the wiki.
 
 ## Possible bugs
 This module is not yet tested enough.

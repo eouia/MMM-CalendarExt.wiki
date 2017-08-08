@@ -1,4 +1,4 @@
-- [Home](https://github.com/eouia/MMM-CalendarExt/wiki/MMM-CalendarExt)
+- [[Home]]
 - [[Configuration]]
 - [[Manipulation of looks]]
 - [[How to use with profiles]]

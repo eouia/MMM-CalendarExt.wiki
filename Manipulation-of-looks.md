@@ -44,6 +44,14 @@ calendar: [
   },
 ]
 ```
+20 of predefined styles(`style1` ~ `style20`) are supported. Of course you can create your own styles in `.css` files.
+4 types of symbols are supported.
+- `@fa` - font-awsome (http://fontawesome.io/icons/)  e.g)`flag` or `flag@fa`
+- `@md` - Material design icons (https://materialdesignicons.com/) e.g) `cake@md`
+- `@fi` - flag-icon-css (http://flag-icon-css.lip.is/) e.g) `de@fi`
+- `@em` - emoji-css (https://afeld.github.io/emoji-css/) e.g) `--1@em`
+
+
 
 ## .classPattern 
 ```javascript
@@ -82,7 +90,7 @@ calendar: [
   },
 ]
 ```
-It's better, but meaningless yet.
+It's better, but it lost some meanings.
 
 ## .replaceTitle
 ```javascript

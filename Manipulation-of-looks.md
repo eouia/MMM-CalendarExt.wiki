@@ -14,7 +14,7 @@ You can manipulate many points of looks.
 No limit, No Overflowrolling
 
 ![](https://github.com/eouia/MMM-CalendarExt/blob/master/screencaptures/no_overflow_limit.png)
-`view.limit:1`
+`view.limit:4`
 
 ![](https://github.com/eouia/MMM-CalendarExt/blob/master/screencaptures/no_rolling_height.png)
 `view.limit:0`, `view.overflowRolling:0`, `view.overflowHeight:400`

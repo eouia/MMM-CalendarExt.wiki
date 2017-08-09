@@ -1,4 +1,12 @@
-# 1. Just show and hide by profile
+This module supports `MMM-ProfileSwitcher` or any other module which can send notification `CHANGED_PROFILE` of `MMM-ProfileSwitcher`. `MMM-CalendarExt` will change profile when `CHANGED_PROFILE` notification is received.
+
+Usages are various.
+
+## Without `profileConfigs` (when `system.useProfileConfig:0` and `profileConfigs` not defined)
+Even without profileConfigs, you can use features of profile.
+
+
+### 1. Just showing and hiding by profile (with `MMM-ProfileSwitcher`)
 ```javascript
 {
   module: 'MMM-CalendarExt',
@@ -7,9 +15,12 @@
   ...
 },
 ```
-You can use `classes` field for just showing and hiding this module. But I recommend this module to be enabled in all profiles.
+You can use `classes` field for just showing and hiding this module. In above example, this module will be shown when the profile is `daddy` or `John`. 
+However, I recommend this module to be enabled in all profiles.
+> When the profile is changed, there might be some time gap before showing and hiding. Calendar redrawing needs small time so it could cause that gap.
 
-# 2. Profile specific calendar
+### 2. Events by profile
+You can dedicate some calendar to specific profile.
 ```javascript
 config: {
   calendars: [
@@ -28,8 +39,7 @@ config: {
       profiles: [],
       ...
     },
-  ...
-  ],
+
 ...
 },
 ```
@@ -51,16 +61,31 @@ config: {
       profiles: ['daddy','mom','Jane','John'],
       ...
     }
-  ],
 ...
-},
 ```
 In this case, if `CURRENT_PROFILE` is `GUEST`, he cannot see any event even empty view frame. Because all calendars are not dedicated to him, and `system.showEmptyView` is set by `0`.
 
 
-# 3. use `profileConfig`
-I don't recommend this feature. As all know, writing valid configuration is very irritating. Using `profileConfig` may increase the possibility of misconfiguration. And it can cause unintended recursive or self-referenced configuration issue. (`profileConfig` in `profileConfig` in `profileConfig`...)
-And changing Configuration will initialize all current setting. Especially you cannot take advantage of `shared calendar` features.
-The only possible advantage of using this feature is **changing view position** by simple `CURRENT_PROFILE` notification. But you can do this `runtime configuration modifying` without `profileConfig`.
+### 3. `system.startProfile`
+```javascript
+config : {
+  system: {
+    startProfile: 'daddy'
 
-But the choice is yours, go ahead.
+```
+You can set the first profile after starting with this `startProfile` value. If you want to show every calendars at start, just leave this `startProfile` to `""`.
+
+
+
+## Use `profileConfig`
+**WARNING: This is experimental. I have not tested this feature fully enough.**
+
+I don't recommend this feature. As you know, writing valid configuration is very irritating. 
+
+Using multi configurations may increase the possibility of misconfiguration. And it can cause unintended recursive or self-referenced configuration issue. (`profileConfig` in `profileConfig` in `profileConfig`... I have already prevented that possibility, but who knows...)
+
+And changing Configuration will initialize all current setting. Especially you cannot take advantage of `shared calendar` features.
+
+The only possible advantage of using this feature is **changing view position** by simple `CHANGED_PROFILE` notification. But you can do this `runtime configuration modifying` without `profileConfig`.
+
+But the choice is yours, go ahead with luck!

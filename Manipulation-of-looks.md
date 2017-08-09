@@ -1,8 +1,9 @@
 You can manipulate many points of looks.
 
 ## system.showEmptyView
-[[ScreenCapture]]
-`system.showEmptyView:0` makes `current` view hiding.
+![](https://github.com/eouia/MMM-CalendarExt/blob/master/screencaptures/showEmptyView1.png)
+![](https://github.com/eouia/MMM-CalendarExt/blob/master/screencaptures/showEmptyView0.png)
+`system.showEmptyView:0` makes empty `current` view hiding.
 
 ## view.direction
 [[ScreenCapture]]

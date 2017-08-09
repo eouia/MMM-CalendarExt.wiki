@@ -2,6 +2,8 @@
 Alternative calendar module for MagicMirror
 
 ## Screenshots
+![](https://github.com/eouia/MMM-CalendarExt/blob/master/screencaptures/monthly_home.png)
+![](https://github.com/eouia/MMM-CalendarExt/blob/master/screencaptures/screen.jpg)
 
 ## Features
 - `daily`, `weekly`, `monthly`, `month`, `upcoming`, `current` views are supported.

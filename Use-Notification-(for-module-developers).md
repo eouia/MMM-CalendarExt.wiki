@@ -15,14 +15,15 @@
 ### `'sessionId'`
 MM's notification system is not for conversation between 2 modules. Thus when you receive several messages from modules, You cannot distinguish which response notification is for your previous request. So, if you send a notification with this unique `sessionId` value, `MMM-CalendarExt` will respond with this `sessionId` and `name of the sender(your module)`. You can find your right answer with these two values.
 
-### `CURRENT_PROFILE`
-`MMM-ProfileSwitcher` module could emit this notification. But any other module who can broadcast this notification can use. `MMM-CalendarExt` will change the profile and load new configuration(`useProfileConfig:1`), then redraw views.
-You can use in your module like this.
+### `CHANGED_PROFILE`
+`MMM-ProfileSwitcher` module could emit this notification. But any other module who can broadcast this notification can use. `MMM-CalendarExt` will change the profile,  then redraw views.
+You can use in your module like this. 
 ```javascript
-this.sendNotification('CURRENT_PROFILE', 'daddy')
+this.sendNotification('CURRENT_PROFILE', {to:'daddy'})
 ```
+See [[How to use with profiles]]
 
-#### Response for `CURRENT_PROFILE`
+#### Response for `CHANGED_PROFILE`
 After receiving notification, this notification will be broadcasted from `MMM-CalendarExt`.
 
 |notification    |payload structure |value description    |

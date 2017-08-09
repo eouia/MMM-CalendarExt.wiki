@@ -269,7 +269,6 @@ defaultCalendar: {
 |profiles|Array of String |You can use this array for assignment to profiles. <br> `[]` for all profiles. <br>`[ ... ]` for specific profiles. <br>e.g)`['daddy', 'John']` for `daddy` and `John`.
 |views |Array of String |You can also assign calendar events to specific views. <br>`[]` for showing this calendar events in all views. <br>`['daily', 'upcoming']` for showing this calendar events only in `daily` and `upcoming` views.|
 |symbol |String | `'symbolname@symboltype'` will show the event symbol. <br>These `symboltype`s are supported.<br>- `'@fa'` or omitted(default) : font-awesome<br>- `'@md'`: Google Material Design <br>- `'@fi'` : flag-icon CSS <br>- `'@em'`: emoji CSS<br>e.g)`'trash-o'`,`'calendar@fa'`, `'pin@md'`, `'au@fi'`, `'--1@em'`, ...
-|replace |Array of { from:'', to:'' } | You can replace text of event title.<br>e.g)`[{from:'s Birthday', to:''}]` will remove 's Birthday' text from facebook birtday calendar event.|
 |styleName |String | If you set this, this event will have class name selector with this value. You can customize the looks of events with this selector in `CSS`. There are 20 pre-defined styles in `preset.css`.(`style1` - `style20`) |
 |replaceTitle | Array of replacing patterns | You can also change the title of events here. `view.replaceTitle` will be applied to all events of that `view`, but this `calendar.replaceTitle` will be applied to only specific `calendar` |
 |classPattern | Array of class patterns | See `views.classPattern`. |

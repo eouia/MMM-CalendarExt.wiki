@@ -1,5 +1,5 @@
 # MMM-CalendarExt
-Alternative calendar module for MagicMirror
+Alternative calendar module for [MagicMirror](https://magicmirror.builders/)
 
 ## Screenshots
 ![](https://github.com/eouia/MMM-CalendarExt/blob/master/screencaptures/monthly_home.png)
@@ -8,7 +8,7 @@ Alternative calendar module for MagicMirror
 ## Features
 - `daily`, `weekly`, `monthly`, `month`, `upcoming`, `current` views are supported.
 - All/any views in any regions.
-- Profiles are supported (`MMM-ProfileSwitcher` or any modules which use `CURRENT_PROFILE` notification)
+- Profiles are supported (`MMM-ProfileSwitcher` or any modules which use `CHANGED_PROFILE` notification)
 - Configuration can be changed by profile.
 - Runtime-Configuration available.
 - Your other module can add, update and remove `instant events`.
@@ -18,6 +18,9 @@ Alternative calendar module for MagicMirror
 
 ## [[Configuration]]
 See the page about [Configuration](https://github.com/eouia/MMM-CalendarExt/wiki/Configuration).
+
+## [[Manipulation of looks]]
+See the page about [Looks](https://github.com/eouia/MMM-CalendarExt/wiki/Manipulation-of-looks).
 
 ## [[How to use with profiles]]
 See the page about [How to use with profile](https://github.com/eouia/MMM-CalendarExt/wiki/How-to-use-with-profiles).

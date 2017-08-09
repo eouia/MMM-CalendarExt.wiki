@@ -9,7 +9,7 @@ You can manipulate many points of looks.
 ![](https://github.com/eouia/MMM-CalendarExt/blob/master/screencaptures/direction.jpg)
 4 directions by `view.direction:` `row`, `row-reverse`, `column`, `column-reverse`
 
-## view.limit && view.overflow*
+## view.limit & view.overflow*
 ![](https://github.com/eouia/MMM-CalendarExt/blob/master/screencaptures/no_overflow_no_limit.png)
 No limit, No Overflowrolling
 
@@ -35,7 +35,7 @@ calendar: [
 ```
 ![](https://github.com/eouia/MMM-CalendarExt/blob/master/screencaptures/default.png)
 
-## set Style and symbol
+## set style and symbol
 ```javascript
 calendar: [
   {

@@ -160,7 +160,7 @@ views: {
 |overTitleFormat | String | Use this for last month or next month day cell. |
 |monthTitleFormat | String | name of Month. or, anything you want. |
 |(any fields of `defaultView` section)| | You can use any value of `defaultView` section to set specific configuration. This value will be used instead of `defaultView` value on this `view`.|
-
+![](https://github.com/eouia/MMM-CalendarExt/blob/master/screencaptures/month_config.jpg?raw=true)
 
 
 ### views.daily, views.weekly, view.monthly
@@ -209,6 +209,9 @@ views: {
 |overTitleFormat |String | You can use this format when date of events is out of current range scope;<br>- in `dialy` view : the slots belong to next month. <br> - in `weekly` view : the slots belong to next year. <br>- in `monthly` view : the slots belong to next year.<br> It means you can display different title for next month slot in `daily` view. |
 |subtitleFormat |String | You can add an additional subtitle into slot. |
 |(any fields of `defaultView` section)| | You can use any value of `defaultView` section to set specific configuration. This value will be used instead of `defaultView` value on this `view`.|
+![](https://github.com/eouia/MMM-CalendarExt/blob/master/screencaptures/mwd_config.jpg?raw=true)
+
+
 
 ### views.current, views.upcoming
 

@@ -130,7 +130,7 @@ calendar: [
 ]
 ```
 ![](https://github.com/eouia/MMM-CalendarExt/blob/master/screencaptures/replaced.png)
-Okay, it's perfect... Wait, MLB abbreviation is not that!
+Okay, it's perfect... Wait, abbreviation of "Seattle Mariners" is not that!
 
 ```javascript
 replaceTitle:[
@@ -138,7 +138,7 @@ replaceTitle:[
   ["Arizona Diamondbacks", "ARI"],
   ["Atlanta Braves", "ATL"],
   ["Baltimore Orioles", "BAL"],
-  ["Boston Red Sox - BOS"],
+  ["Boston Red Sox", "BOS"],
   ["Chicago Cubs", "CHC"],
   ...
 ```

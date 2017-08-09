@@ -4,7 +4,7 @@
 
 |notification    |payload structure |description    |
 |--- |--- |--- |
-|`CURRENT_PROFILE` |String| Request for change profile configuration and/or redraw view by profile class name.|
+|`CHANGED_PROFILE` |{to:String}| Request for change profile configuration and/or redraw view by profile class name.|
 |`CALEXT_TELL_SCHEDULE`|{filter:{}, sessionId:'`sessionId`'} |Request for telling schedules by filter.|
 |`CALEXT_MODIFY_CONFIG` | {config:{}, sessionId:'`sessionId'`|Request for modifying current configs. <br> This modifying will be ignored when new configuration is set. And this request cannot add or remove or reset Calendars.|
 |`CALEXT_ADD_EVENT`|{event:{}, sessionId:'`sessionId`'}|Request for adding instant event.|

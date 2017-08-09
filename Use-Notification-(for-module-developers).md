@@ -19,7 +19,7 @@ MM's notification system is not for conversation between 2 modules. Thus when yo
 `MMM-ProfileSwitcher` module could emit this notification. But any other module who can broadcast this notification can use. `MMM-CalendarExt` will change the profile,  then redraw views.
 You can use in your module like this. 
 ```javascript
-this.sendNotification('CURRENT_PROFILE', {to:'daddy'})
+this.sendNotification('CHANGED_PROFILE', {to:'daddy'})
 ```
 See [[How to use with profiles]]
 
@@ -41,6 +41,7 @@ These default values are predefined, so you can omit some fields.
 filter: {
   profiles: [], //for all profiles
   names: [], //for all calendar names
+  titlePattern: "", //for title Pattern. You can use String or RegExp for searching title
   from: moment().format('x') // start time : now; Unix ms timestamp format
   to: moment().add(2, 'days').format('x') // end time : until 2 days later from now; Unix ms timestamp format
   count: 10 //how many events should be returned.
@@ -52,6 +53,7 @@ By example;
 var filter = {
   profiles: ['daddy', 'John'],
   names: ['excersise plan'],
+  titlePattern: "running",
   to: 1514764799000, // 2017-12-31 23:59:59 Unix ms timestamp
   count: 100
 }
@@ -61,7 +63,7 @@ var notification = {
 }
 this.sendNotification('CALEXT_TELL_SCHEDULE', notification)
 ```
-This filter means something like 'tell me 100 exercise plan events of daddy and John from now until this year ends'. 
+This filter means something like 'tell me 100 exercise plan events about running of daddy and John from now until this year ends'. 
 
 If events are found, you can get a notification like this;
 #### Response for `CALEXT_TELL_SCHEDULE`
@@ -75,7 +77,9 @@ If events are found, you can get a notification like this;
 | | payload.filter |Your original filter. I think you would need this for refreshing your memory for previous request.|
 
 ### `CALEXT_MODIFY_CONFIG`
-You can modify the current configuration by this notification. This could be similar to something like `runtime configuration` without reboot or shutdown. But you cannot add, modify or remove `calendars` itself. <br> Except `calendars`, you can overwrite others with described values, even `profileConfig`(use carefully). 
+**WARNING:Experimental Feature**
+
+You can modify the current configuration by this notification. This could be similar to something like `runtime configuration` without reboot or shutdown. You can overwrite others with described values, even `profileConfig` and `calendars`(use carefully). 
 
 You can use like this.
 ```javascript

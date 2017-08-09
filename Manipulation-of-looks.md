@@ -6,7 +6,7 @@ You can manipulate many points of looks.
 `system.showEmptyView:0` makes empty `current` view hiding.
 
 ## view.direction
-[[ScreenCapture]]
+![](https://github.com/eouia/MMM-CalendarExt/blob/master/screencaptures/direction.jpg)
 4 directions by `view.direction:` `row`, `row-reverse`, `column`, `column-reverse`
 
 ## view.limit && view.overflow*
@@ -79,11 +79,8 @@ Or you can try this for Home games.
 classPattern: [["Safeco Field", "style3"]],
 classPatternWhere: ["location"],
 ```
-
+![](https://github.com/eouia/MMM-CalendarExt/blob/master/screencaptures/classPattern_location.png)
 Of course, You can use `classPattern` and `classPatternWhere` in `views` configuration. But in this case, calendar-specific is better.
-
-
-
 
 
 `pattern` could be `String` or `RegExp` or `RegExp-String`. So, All of these are available. eg) `/abc/gi`, `"/abc/gi"`, `"abc"`
@@ -142,7 +139,8 @@ replaceTitle:[
   ["Chicago Cubs", "CHC"],
   ...
 ```
-Wow, It looks some ridiculous, but it works well!
+![](https://github.com/eouia/MMM-CalendarExt/blob/master/screencaptures/replacePattern.png)
+Wow, This method sounds some ridiculous, but it works well!
 
 ## Use CSS or scripting from other modules
 Every `DOM` node has rich `classes` and `dataset`. You can use this.

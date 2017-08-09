@@ -101,6 +101,7 @@ calendar: [
   },
 ]
 ```
+![](https://github.com/eouia/MMM-CalendarExt/blob/master/screencaptures/ellipsis_18.png)
 The title of events is too long, so I set `ellipsis`, but not pretty. `ellipsis` is used for truncating title by absolute length.
 
 ## .oneLineEvent
@@ -114,6 +115,7 @@ calendar: [
   },
 ]
 ```
+![](https://github.com/eouia/MMM-CalendarExt/blob/master/screencaptures/onelineevent.png)
 It's better, but it has lost some meanings.
 
 ## .replaceTitle
@@ -127,6 +129,7 @@ calendar: [
   },
 ]
 ```
+![](https://github.com/eouia/MMM-CalendarExt/blob/master/screencaptures/replaced.png)
 Okay, it's perfect... Wait, MLB abbreviation is not that!
 
 ```javascript

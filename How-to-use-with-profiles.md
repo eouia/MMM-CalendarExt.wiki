@@ -77,15 +77,15 @@ You can set the first profile after starting with this `startProfile` value. If 
 
 
 
-## Use `profileConfig`
+## Use `profileConfigs`
 **WARNING: This is experimental. I have not tested this feature fully enough.**
 
 I don't recommend this feature. As you know, writing valid configuration is very irritating. 
 
-Using multi configurations may increase the possibility of misconfiguration. And it can cause unintended recursive or self-referenced configuration issue. (`profileConfig` in `profileConfig` in `profileConfig`... I have already prevented that possibility, but who knows...)
+Using multi configurations may increase the possibility of misconfiguration. And it can cause unintended recursive or self-referenced configuration issue. (`profileConfigs` in `profileConfigs` in `profileConfigs`... I have already prevented that possibility, but who knows...)
 
 And changing Configuration will initialize all current setting. Especially you cannot take advantage of `shared calendar` features.
 
-The only possible advantage of using this feature is **changing view position** by simple `CHANGED_PROFILE` notification. But you can do this `runtime configuration modifying` without `profileConfig`.
+The only possible advantage of using this feature is **changing view position** by simple `CHANGED_PROFILE` notification. But you can do this `runtime configuration modifying` without `profileConfigs`.
 
 But the choice is yours, go ahead with luck!

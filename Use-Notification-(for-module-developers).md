@@ -77,9 +77,10 @@ If events are found, you can get a notification like this;
 | | payload.filter |Your original filter. I think you would need this for refreshing your memory for previous request.|
 
 ### `CALEXT_MODIFY_CONFIG`
-**WARNING:Experimental Feature**
+**WARNING:Experimental Feature, Not fully tested.**
 
 You can modify the current configuration by this notification. This could be similar to something like `runtime configuration` without reboot or shutdown. You can overwrite others with described values, even `profileConfig` and `calendars`(use carefully). 
+Modified configurations are not saved permanently. It means after reboot, the original configuration will be loaded.
 
 You can use like this.
 ```javascript
@@ -126,11 +127,10 @@ At last, your module can put maximum 100 instant events. (I think it's enough. Y
 Instant events are predefined like this. so you can omit some fields.
 ```javascript
 {
-  name: sender.name,
+  name: sender.name, 
   profiles: [],
   views: [],
-  color: curCfg.calendarDefault.color,
-  inverseColor: curCfg.calendarDefault.inverseColor,
+  styleName: "",
   symbol: curCfg.calendarDefault.symbol,
   title: null,
   description: null,
@@ -159,7 +159,7 @@ var notification = {
 }
 this.sendNotification('CALEXT_ADD_EVENT', notification)
 ```
-This instant event - 'Uber reservation' will be added and be shown to `daddy`'s calendar views. If `uid` is omitted, the `uid` value will be replaced by `sessionId` value. However I recommend to specify `uid`.
+This instant event - 'Uber reservation' will be added and be shown to `daddy`'s calendar views. If `uid` is omitted, the `uid` value will be replaced by `sessionId` value. However I recommend to write `uid` manually.
 
 It could cause these response notifications.
 #### Response for `CALEXT_ADD_EVENT`

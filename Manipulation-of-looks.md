@@ -1,6 +1,7 @@
 You can manipulate many points of looks.
 
 ## system.showEmptyView
+![](https://github.com/eouia/MMM-CalendarExt/blob/master/screencaptures/replaced.png?raw=true)
 ![](https://github.com/eouia/MMM-CalendarExt/blob/master/screencaptures/showEmptyView1.png?raw=true)
 ![](https://github.com/eouia/MMM-CalendarExt/blob/master/screencaptures/showEmptyView0.png)
 `system.showEmptyView:0` makes empty `current` view hiding.

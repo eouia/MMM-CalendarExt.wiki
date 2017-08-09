@@ -143,3 +143,35 @@ replaceTitle:[
   ...
 ```
 Wow, It looks some ridiculous, but it works well!
+
+## Use CSS or scripting from other modules
+Every `DOM` node has rich `classes` and `dataset`. You can use this.
+By example, each `event` has HTML similiar with this.
+```HTML
+<li class="event startHere endHere " data-title="Seattle Mariners vs. New York Yankees" data-description=" ... somthing long description ... " data-location="Yankee Stadium, Bronx" data-start-date="1503853500000" data-end-date="1503864300000">
+  <div class="emoji symbol symbol_baseball">
+    <i class="em em-baseball"></i>
+  </div>
+  <div class="eventContainer">
+    <div class="eventTime">Aug 27th 19:05 -  22:05</div>
+    <div class="eventContent">SEA vs. NYY</div>
+    <div class="eventDescription"> ... something long description ... </div>
+    <div class="eventLocation">Yankee Stadium, Bronx</div>
+  </div>
+</li>
+
+```
+And every slot has some information like this;
+```HTML
+<div class="slot slot_month day_1 localeDay_1 date_28 week_35 month_8 year_2017 localeYear_2017 thismonth thisyear" id="slotId_1503871200000" data-view="month" data-start="1503871200000" data-end="1503957599999" data-start-h="2017-08-28 00:00:00" data-end-h="2017-08-28 23:59:59">
+  <div class="header">
+    <div class="title">28</div>
+    <div class="subtitle"></div>
+  </div>
+  <div class="eventsBoard">
+    <ul class="events view_month" data-mode="month">
+     ... here events inserted.
+    </ul>
+  </div>
+</div>
+```

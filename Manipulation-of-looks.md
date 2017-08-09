@@ -65,7 +65,21 @@ calendar: [
   },
 ]
 ```
-For Home and Away games, `classPattern` is used. `pattern` could be `String` or `RegExp` or `RegExp-String`. So, All of these are available. eg) `/abc/gi`, `"/abc/gi"`, `"abc"`
+For Home and Away games, `classPattern` is used.
+
+Or you can try this for Home games.
+```javascript
+classPattern: [["Safeco Field", "style3"]],
+classPatternWhere: ["location"],
+```
+
+Of course, You can use `classPattern` and `classPatternWhere` in `views` configuration. But in this case, calendar-specific is better.
+
+
+
+
+
+`pattern` could be `String` or `RegExp` or `RegExp-String`. So, All of these are available. eg) `/abc/gi`, `"/abc/gi"`, `"abc"`
 
 You should write an array of pairs(array) of `SearchingPattern` and `style class name` for using this feature. See the example code above.  
 
@@ -106,4 +120,16 @@ calendar: [
   },
 ]
 ```
-Okay, it's perfect now.
+Okay, it's perfect... Wait, MLB abbreviation is not that!
+
+```javascript
+replaceTitle:[
+  ["Seattle Mariners", "SEA"],
+  ["Arizona Diamondbacks", "ARI"],
+  ["Atlanta Braves", "ATL"],
+  ["Baltimore Orioles", "BAL"],
+  ["Boston Red Sox - BOS"],
+  ["Chicago Cubs", "CHC"],
+  ...
+```
+Wow, It looks some ridiculous, but it works well!

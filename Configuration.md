@@ -94,7 +94,7 @@ defaultView: {
 |positionOrder |`-1`, `0` or `Any Integer` |`-1` for appending view into the target region. this view will be displayed last in that region.(recommended) <br> `0` for prepending view into target region. this view will be displayed first in that region.<br> `n` over `0` for inserting view after `n`th module in the target region. However, it may cause problem because you cannot know how many modules in that region at runtime.| 
 |overflowRolling| `0` or `1` | enable events rolling.<br>`1` for rolling, <br>`0` for not. <br>  |
 |overflowHeight |Integer  |When overflowed events are rolling, set the height of rolling area. <br> **Never append `px` or `%`.** <br> When `overflowRolling` is set with `0`, this value makes `overflow:hidden` without rolling.|
-|overflowHeight |Float or Integer (seconds) |When overflowed events are rolling, set the speed of rolling items. |
+|overflowDuration |Float or Integer (seconds) |When overflowed events are rolling, set the speed of rolling items. |
 |timeFormat |String |formatter of event time display. See the `moment.js` `.format()` for this and all other format patterns. <br>[https://momentjs.com/docs/#/displaying/format/](https://momentjs.com/docs/#/displaying/format/)|
 |dateFormat |String |formatter of event date display.|
 |fullDayEventDateFormat |String |formatter of fullday event date. See the ...|

@@ -45,8 +45,8 @@ system: {
   showEmptyView: 1,
   fullDayEventLocalize: 1,
   redrawInterval: 30*60*1000, //minimum 60000
-  startProfile: '',
   useProfileConfig: 0,
+  startProfile: ''
 },
 ```
 |name |type| description|
@@ -56,8 +56,9 @@ system: {
 |showEmptyView |`1` or `0` |`1` for showing view frames when there is no event to show. <br> `0` for hiding with no event. |
 |fullDayEventLocalize | `1` or `0` | This is related with different timezones. If you live in Germany and want to show US Holiday, the fullDay event could be shown with non-sensed time because it is based US timezone. <br> `1` for fix to your timezone locale. <br> `0` for using original time. |
 |redrawInterval |Integer (milliseconds)  | **minimum values: `60000`** <br> Calendar is not a countdown timer or alternative clock. However, You can refresh calendar view with this interval. |
-|startProfile| String | if you want module to start with specific profile settings, use this.<br>You can use profile related features without useProfileConfig. <br/>e.g) `'daddy'` or `'Party mode'` |
-|useProfileConfig| `1` or `0` |`1` for using custom configs per each profile. (I don't recommend, look another page.) <br> `0` for using global configs. |
+|useProfileConfig| `1` or `0` |`1` to enable custom configs per each profile. <br> `0` to disable. |
+|startProfile| String | When you set `useProfileConfig:1`, this profile will be used on start until `CURRENT_PROFILE` notification being received. if ommited, default global config will be used. <br/>e.g) `'daddy'` or `'Party mode'` or `''` |
+
 
 ## defaultView
 
@@ -81,7 +82,8 @@ defaultView: {
   limit:0,
   oneLineEvent:0,
   replaceTitle:[],
-  classPattern:[]
+  classPattern:[],
+  classPatternWhere:["title"]
 },
 
 ```
@@ -100,8 +102,8 @@ defaultView: {
 |limit | `0` or `Any number` | `0` for showing all the unlimited events of that period slot. <br> `Any number` for limit the number of events shown.|
 |oneLineEvent | `1` or `0` | If you set this value to `1`, Your event will be shown with 1-lined title and time and location so you can save the space of view. <br> `0` for normal view. |
 |replaceTitle | Array of replacing patterns | You can change the title of an event by this. A normal text string or `RegExp` is available. See this. |
-|classPattern | Array of class patterns | You can also assign specific `className` to event by this value. See this. |
-
+|classPattern | Array of class patterns | You can also assign specific `className` to event by this value. See [[Manipulation of looks]] |
+|classPatternWhere | Array of pattern searching locations|You can search `classPattern` in here. `title`, `description` and `location` are available <br> e.g)`["title", "location"]` 
 
 
 ## views
@@ -157,7 +159,7 @@ views: {
 |titleFormat | String |	title of day cell of this calendar. |
 |overTitleFormat | String | Use this for last month or next month day cell. |
 |monthTitleFormat | String | name of Month. or, anything you want. |
-|(any fields of `defaultView` section)| | You can use any value of 'defaultView` section to set specific configuration. This value will be used instead of 'defaultView' value on this `view`.|
+|(any fields of `defaultView` section)| | You can use any value of `defaultView` section to set specific configuration. This value will be used instead of `defaultView` value on this `view`.|
 
 
 
@@ -206,7 +208,7 @@ views: {
 |titleFormat |String | Title of `Slot`.|
 |overTitleFormat |String | You can use this format when date of events is out of current range scope;<br>- in `dialy` view : the slots belong to next month. <br> - in `weekly` view : the slots belong to next year. <br>- in `monthly` view : the slots belong to next year.<br> It means you can display different title for next month slot in `daily` view. |
 |subtitleFormat |String | You can add an additional subtitle into slot. |
-|(any fields of `defaultView` section)| | You can use any value of 'defaultView` section to set specific configuration. This value will be used instead of 'defaultView' value on this `view`.|
+|(any fields of `defaultView` section)| | You can use any value of `defaultView` section to set specific configuration. This value will be used instead of `defaultView` value on this `view`.|
 
 ### views.current, views.upcoming
 
@@ -237,7 +239,7 @@ views: {
 |---  |---  |---  |
 |title  |String | Title for this slot. It is not the formatter but just fixed text.|
 |useRelative|Integer |`1` for using relative time. (See the `.fromNow()` of `moment.js`)<br> `0` for using normal time.|
-|(any fields of `defaultView` section)| | You can use any value of 'defaultView` section to set specific configuration. This value will be used instead of 'defaultView' value on this `view`.|
+|(any fields of `defaultView` section)| | You can use any value of `defaultView` section to set specific configuration. This value will be used instead of `defaultView` value on this `view`.|
 
 ## defaultCalendar
 
@@ -248,13 +250,14 @@ views: {
 > example and default values: These values will be used automatically when you have not described in your config.
 
 ```JS
-calendarDefault: {
+defaultCalendar: {
   profiles: [],
   views: [],
   symbol: "",
   styleName: "",
   replaceTitle:[],
   classPattern: [],
+  classPatternWhere: ["title"],
   maxEntries:100,
   maxDays:365,
   interval: 1800000,
@@ -269,7 +272,8 @@ calendarDefault: {
 |replace |Array of { from:'', to:'' } | You can replace text of event title.<br>e.g)`[{from:'s Birthday', to:''}]` will remove 's Birthday' text from facebook birtday calendar event.|
 |styleName |String | If you set this, this event will have class name selector with this value. You can customize the looks of events with this selector in `CSS`. There are 20 pre-defined styles in `preset.css`.(`style1` - `style20`) |
 |replaceTitle | Array of replacing patterns | You can also change the title of events here. `view.replaceTitle` will be applied to all events of that `view`, but this `calendar.replaceTitle` will be applied to only specific `calendar` |
-|classPattern | Array of class patterns | Same here. |
+|classPattern | Array of class patterns | See `views.classPattern`. |
+|classPatternWhere| Array of searching pattern locations | See `views.classPatternWhere`. |
 |maxEntries| Integer | How many events will be fetched from this calendar, |
 |maxDays |Integer |... until this. |
 |interval |Integer | (milliseconds) <br> Interval for fetching schedule.|
@@ -313,7 +317,7 @@ calendars: [
 |url |String | **Required**<br> `webcal://`, `http://`, `https://` all of these are supported.<br>**Warning**: This module never check validation of this URL. You should put the valid URL of calendar.|
 |name  |String | **Not Required, but Recommeded** <br>Name of calendar. <br>It could be used in `instant events` or `broadcasting events`. It may not be unique value.|
 |auth| {} | for authentification of calendar.<br> `user`, `pass`, `method` fields supported.|
-|(any fields of `calendarDefault` section)| | You can use any values of 'calendarDefault` section to set specific configuration. |
+|(any fields of `defaultCalendar` section)| | You can use any values of 'defaultCalendar` section to set specific configuration. |
 
 
 ## profileConfig
@@ -337,3 +341,18 @@ profileConfig: {
 ```
 If `useProfieConfig` is set to `1` and here `profileConfig` is defined, you can change configuration by `CURRENT_PROFILE` notification.
 It will initialize all current configuration with this value.
+
+## Too difficult?
+```javascript
+{
+  module: 'MMM-CalendarExt',
+  position: "top_left",
+  config: {
+    calendars: [
+      {
+        url: "http://mlb.am/tix/mariners_schedule_full"
+      }
+    ]
+  }
+```
+You can start here. Don't be affraid.

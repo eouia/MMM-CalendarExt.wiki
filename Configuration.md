@@ -354,5 +354,6 @@ It will initialize all current configuration with this value.
       }
     ]
   }
+},
 ```
-You can start here. Don't be affraid.
+You can start here. Don't be afraid.

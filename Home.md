@@ -41,7 +41,7 @@ This module is not yet tested enough.
 - `month` view is too big to be displayed on a low-resolution screen.
 - No animation effect is supported when MM shows and hides modules. Because this module uses tricks of fake module DOM for showing views out of region limits. So, MM cannot show and hide views of this module directly. Therefore, this module control showing and hiding views by itself.  
 - For example, in the United States, Sunday is the first day of the week. The week with January 1st in it is the first week of the year. In France, Monday is the first day of the week, and the week with January 4th is the first week of the year. So if you are an alien in a foreign country, this cultural difference could cause some inconveniences by the setting of locale.
-- Runtime adding and removing calendar is not supported yet. Is it really needed? You can use profile changing alternatively.
+
 
 Thank you.
 

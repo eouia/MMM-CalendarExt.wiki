@@ -10,16 +10,16 @@ You can manipulate many points of looks.
 4 directions by `view.direction:` `row`, `row-reverse`, `column`, `column-reverse`
 
 ## view.limit && view.overflow*
-[[ScreenCapture]]
+![](https://github.com/eouia/MMM-CalendarExt/blob/master/screencaptures/no_overflow_no_limit.png)
 No limit, No Overflowrolling
 
-[[SC]]
+![](https://github.com/eouia/MMM-CalendarExt/blob/master/screencaptures/no_overflow_limit.png)
 `view.limit:1`
 
-[[SC]]
+![](https://github.com/eouia/MMM-CalendarExt/blob/master/screencaptures/no_rolling_height.png)
 `view.limit:0`, `view.overflowRolling:0`, `view.overflowHeight:400`
 
-[[SC]]
+![](https://github.com/eouia/MMM-CalendarExt/blob/master/screencaptures/rolling.png)
 `view.limit:0`, `view.overflowRolling:1`, `view.overflowHeight:400`
 
 # Looks for event
@@ -33,6 +33,7 @@ calendar: [
   },
 ]
 ```
+![](https://github.com/eouia/MMM-CalendarExt/blob/master/screencaptures/default.png)
 
 ## set Style and symbol
 ```javascript
@@ -45,7 +46,11 @@ calendar: [
   },
 ]
 ```
+![](https://github.com/eouia/MMM-CalendarExt/blob/master/screencaptures/styled.png)
+
 20 of predefined styles(`style1` ~ `style20`) are supported. Of course you can create your own styles in `.css` files.
+![](https://github.com/eouia/MMM-CalendarExt/blob/master/screencaptures/styles_daily.png)
+![](https://github.com/eouia/MMM-CalendarExt/blob/master/screencaptures/styles_month.png)
 
 4 types of symbols are supported.
 - `@fa` - font-awsome (http://fontawesome.io/icons/)  e.g)`flag` or `flag@fa`
@@ -66,6 +71,7 @@ calendar: [
   },
 ]
 ```
+![](https://github.com/eouia/MMM-CalendarExt/blob/master/screencaptures/classPattern.png)
 For Home and Away games, `classPattern` is used.
 
 Or you can try this for Home games.

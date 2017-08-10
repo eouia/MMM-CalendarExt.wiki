@@ -101,7 +101,7 @@ defaultView: {
 |ellipsis|`0` or `Any number` | You can shorten the title with this value. <br>`0` for not truncating |
 |limit | `0` or `Any number` | `0` for showing all the unlimited events of that period slot. <br> `Any number` for limit the number of events shown.|
 |oneLineEvent | `1` or `0` | If you set this value to `1`, Your event will be shown with 1-lined title and time and location so you can save the space of view. <br> `0` for normal view. |
-|replaceTitle | Array of replacing patterns | You can change the title of an event by this. A normal text string or `RegExp` is available. See this. |
+|replaceTitle | Array of replacing patterns | You can change the title of events by this. A normal text string or `RegExp` is available. See this. |
 |classPattern | Array of class patterns | You can also assign specific `className` to event by this value. See [[Manipulation of looks]] |
 |classPatternWhere | Array of pattern searching locations|You can search `classPattern` in here. `title`, `description` and `location` are available <br> e.g)`["title", "location"]` 
 

@@ -22,7 +22,7 @@
             { ... },
 	    ...
 	  ],
-	  profileConfig: {
+	  profileConfigs: {
 	    "Tom" : { ... },
             ...
 	  }

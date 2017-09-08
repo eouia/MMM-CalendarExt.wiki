@@ -7,7 +7,6 @@
 {
 	module: 'MMM-CalendarExt',
 	position: "top_left", //anywhere. It is not related to real position of view
-	classes: 'default everyone',
 	config: { // Read below
 	  system:{ ... },
 	  defaultView: { ... },

@@ -82,7 +82,9 @@ defaultView: {
   oneLineEvent:0,
   replaceTitle:[],
   classPattern:[],
-  classPatternWhere:["title"]
+  classPatternWhere:["title"],
+  symbolPattern:[],
+  symbolPatternWhere:["title"]
 },
 
 ```
@@ -103,6 +105,8 @@ defaultView: {
 |replaceTitle | Array of replacing patterns | You can change the title of events by this. A normal text string or `RegExp` is available. See this. |
 |classPattern | Array of class patterns | You can also assign specific `className` to event by this value. See [[Manipulation of looks]] |
 |classPatternWhere | Array of pattern searching locations|You can search `classPattern` in here. `title`, `description` and `location` are available <br> e.g)`["title", "location"]` 
+|symbolPattern | Array of symbol patterns | You can also assign specific `symbol` to event by this value. This is similiar with `classPattern`, but unlike classPattern, the last matched symbolPattern will overwrite previous.|
+|symbolPatternWhere | Array of pattern searching locations|You can search `symbolPattern` in here. `title`, `description` and `location` are available <br> e.g)`["title", "location"]` 
 
 
 ## views
@@ -262,6 +266,8 @@ defaultCalendar: {
   replaceTitle:[],
   classPattern: [],
   classPatternWhere: ["title"],
+  symbolPattern: [],
+  symbolPatternWhere: ["title"],
   maxEntries:50,
   maxDays:180,
   interval: 1800000,
@@ -277,6 +283,8 @@ defaultCalendar: {
 |replaceTitle | Array of replacing patterns | You can also change the title of events here. `view.replaceTitle` will be applied to all events of that `view`, but this `calendar.replaceTitle` will be applied to only specific `calendar` |
 |classPattern | Array of class patterns | See `views.classPattern`. |
 |classPatternWhere| Array of searching pattern locations | See `views.classPatternWhere`. |
+|symbolPattern | Array of symbol patterns | See `views.symbolPattern`. |
+|symbolPatternWhere| Array of searching pattern locations | See `views.symbolPatternWhere`. |
 |maxEntries| Integer | How many events will be fetched from this calendar, |
 |maxDays |Integer |... until this. |
 |interval |Integer | (milliseconds) <br> Interval for fetching schedule.|

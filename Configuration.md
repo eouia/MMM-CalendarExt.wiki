@@ -50,7 +50,7 @@ system: {
 ```
 |name |type| description|
 |---  |---  |---  |
-|show| Array of String  | Which view to show. <br> `daily`, `weekly`, `monthly`, `month`, `upcoming`, `current` are available. You can use all or some of these values.<br>The order of view in array is important because it decide the order of stack when views are shown in same region with `positionOrder`. <br> e.g)`['daily', 'upcoming']`|
+|show| Array of String  | Which view to show. <br> `daily`, `weekly`, `monthly`, `month`, `weeks`, `upcoming`, `current` are available. You can use all or some of these values.<br>The order of view in array is important because it decide the order of stack when views are shown in same region with `positionOrder`. <br> e.g)`['daily', 'upcoming']`|
 |locale |String | Language and locale setting for Calendar. This is related with your `moment.js`. I don't know entire locale codes which are exactly supported. But major locale codes might be supported. <br>e.g)`en`, `en-gb`, `de`, `fr-ca`... |
 |showEmptyView |`1` or `0` |`1` for showing view frames when there is no event to show. <br> `0` for hiding with no event. |
 |fullDayEventLocalize | `1` or `0` | This is related with different timezones. If you live in Germany and want to show US Holiday, the fullDay event could be shown with non-sensed time because it is based US timezone. <br> `1` for fix to your timezone locale. <br> `0` for using original time. |
@@ -113,13 +113,14 @@ defaultView: {
 
 |namespace  | type  |description     |
 |---  |---  |---  |
-|views     | {} |6 views of this calendar module. Each view should be configured before using. However, it was already preset with default `defaultView` values.|
+|views     | {} |7 views of this calendar module. Each view should be configured before using. However, it was already preset with default `defaultView` values.|
 
 > example and default values: These values will be used automatically when you have not described in your config.
 
 ```JS
 views: {
 	month: { ... },
+        weeks: { ... },
 	daily: { ... },
 	weekly: { ... },
 	monthly: { ... },
@@ -128,11 +129,12 @@ views: {
 },
 
 ```
-### views.month
+### views.month & views.weeks
 
 |name |type| description|
 |---  |---  |---  |
 |month |{}	|Month calendar view. (I don't know the exact name of this view. sorry. I'm not English user.). <br> From 4 to 6 weeks in a view. The looks of calendar depends on current locale setting.|
+|weeks |{}  | Unlike `Month` view, `weeks` view is not related with specific month. It shows several weeks including this week. |
 
 
 > example and default values: These values will be used automatically when you have not described in your config.
@@ -149,6 +151,15 @@ views: {
 		overTitleFormat : 'MMM D',
 		monthTitleFormat: "MMMM",
 	},
+        weeks: {
+		showWeeks: 1,
+		weeksTitle: 'weeks',
+		weeksFormat: 'wo',
+		weekdayFormat: 'dd',
+		titleFormat : 'MMM D',
+		overTitleFormat : 'MMM D',
+		counts: 4,
+	},
 	...
 },
 
@@ -162,6 +173,7 @@ views: {
 |titleFormat | String |	title of day cell of this calendar. |
 |overTitleFormat | String | Use this for last month or next month day cell. |
 |monthTitleFormat | String | name of Month. or, anything you want. |
+|counts | Integer | How much weeks you want to show. `4` means 4 weeks from this week.|
 |(any fields of `defaultView` section)| | You can use any value of `defaultView` section to set specific configuration. This value will be used instead of `defaultView` value on this `view`.|
 
 ![](https://github.com/eouia/MMM-CalendarExt/blob/master/screencaptures/month_config.jpg?raw=true)

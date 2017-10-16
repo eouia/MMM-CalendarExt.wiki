@@ -325,7 +325,7 @@ calendars: [
     name: "US Holiday",
     url: "webcal://www.calendarlabs.com/templates/ical/US-Holidays.ics",
     profile: ['daddy'],
-    view: ['month', 'upcoming'],
+    views: ['month', 'upcoming'],
     styleName: "style1",
     symbol: 'us@fi',
     maxEntries: 50,

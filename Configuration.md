@@ -380,3 +380,43 @@ It will initialize all current configuration with this value.
 },
 ```
 You can start here. Don't be afraid.
+
+Or here is slightly complexed but easy version.
+
+```javascript
+    {
+      //disabled:true,
+      module: 'MMM-CalendarExt',
+      position: "top_center",
+      config: {
+        system: {
+          show: ["daily", "upcoming"],
+          locale: 'en',
+          redrawInterval:60000,
+        },
+        views: {
+          daily: {
+            position:'bottom_bar',
+            counts:7,
+          },
+          upcoming: {
+            position:'top_left',
+            limit:5
+          },
+        },
+        defaultCalendar: {
+          maxEntries:50,
+          maxDays:180,
+          interval: 1000*60*5,
+        },
+        calendars :[
+          {
+            name: "deutschland",
+            symbol: "calendar-o",
+            styleName: "style1",
+            url: "http://www.kayaposoft.com/enrico/ics/v1.0?country=deu&fromDate=01-01-2017&toDate=31-12-2017&region=Hesse"
+          },
+        ],
+      }
+    },
+```

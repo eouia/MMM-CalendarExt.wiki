@@ -74,6 +74,7 @@ defaultView: {
   overflowRolling: 0,
   overflowHeight: 0,
   overflowDuration: 2,
+  onlyStartingTime: 0,
   timeFormat: 'HH:mm',
   dateFormat: "MMM Do",
   fullDayEventDateFormat: "MMM Do",
@@ -96,6 +97,7 @@ defaultView: {
 |overflowRolling| `0` or `1` | enable events rolling.<br>`1` for rolling, <br>`0` for not. <br>  |
 |overflowHeight |Integer  |When overflowed events are rolling, set the height of rolling area. <br> **Never append `px` or `%`.** <br> When `overflowRolling` is set with `0`, this value makes `overflow:hidden` without rolling.|
 |overflowDuration |Float or Integer (seconds) |When overflowed events are rolling, set the speed of rolling items. |
+|onlyStartingTime|`0` or `1` |When you want to display only starting time/date, set this as `1`|
 |timeFormat |String |formatter of event time display. See the `moment.js` `.format()` for this and all other format patterns. <br>[https://momentjs.com/docs/#/displaying/format/](https://momentjs.com/docs/#/displaying/format/)|
 |dateFormat |String |formatter of event date display.|
 |fullDayEventDateFormat |String |formatter of fullday event date. See the ...|
